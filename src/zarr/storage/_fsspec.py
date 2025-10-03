@@ -248,7 +248,7 @@ class FsspecStore(Store):
 
         # fsspec is not consistent about removing the scheme from the path, so check and strip it here
         # https://github.com/fsspec/filesystem_spec/issues/1722
-        if "://" in path and not path.startswith("http"):
+        if "://" in path and not (path.startswith("http") or path.startswith("swift")):
             # `not path.startswith("http")` is a special case for the http filesystem (¯\_(ツ)_/¯)
             path = fs._strip_protocol(path)
 
