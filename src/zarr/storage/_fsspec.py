@@ -138,7 +138,7 @@ class FsspecStore(Store):
                 category=ZarrUserWarning,
                 stacklevel=2,
             )
-        if "://" in path and not path.startswith("http"):
+        if "://" in path and not (path.startswith("http") or path.startswith("swift")):
             # `not path.startswith("http")` is a special case for the http filesystem (¯\_(ツ)_/¯)
             scheme, _ = path.split("://", maxsplit=1)
             raise ValueError(f"path argument to FsspecStore must not include scheme ({scheme}://)")
